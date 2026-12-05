@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /features.html
+Allow: /how-it-works.html
+Allow: /about.html
+Disallow: /dashboard.html
+Disallow: /all-screenshots.html
+Disallow: /smart-search.html
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /forgot-password.html
+Disallow: /screenshot-details.html
+Disallow: /upload.html
+
+Sitemap: /sitemap.xml

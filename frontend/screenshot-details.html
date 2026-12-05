@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screenshot Details — ScreenshotIQ</title>
+  <meta name="description" content="Inspect screenshot preview, extracted OCR text, detected dates and references, collections, and metadata details in ScreenshotIQ." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="scripts/preferences.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/all-screenshots.css" />
+  <link rel="stylesheet" href="styles/screenshot-details.css" />
+</head>
+<body class="page-entering dash-body" data-workspace-page="screenshot-details">
+  <a class="skip-link" href="#sd-main-content">Skip to screenshot details</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div id="workspace-sidebar-host"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="dash-main">
+      <div id="workspace-topbar-host"></div>
+
+      <main class="dash-content sd-main" id="sd-main-content" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Full-Screen Preview Modal -->
+  <div class="sd-fullscreen-backdrop" id="sd-fullscreen-backdrop" role="dialog" aria-modal="true" aria-labelledby="sd-fullscreen-title" hidden>
+    <div class="sd-fullscreen-shell">
+      <div class="sd-fullscreen-bar">
+        <div class="sd-fullscreen-meta">
+          <h2 id="sd-fullscreen-title" class="sd-fullscreen-heading">Screenshot Preview</h2>
+          <span class="sd-fullscreen-sub mono-meta" id="sd-fullscreen-sub"></span>
+        </div>
+        <div class="sd-fullscreen-controls">
+          <button type="button" class="sd-tool-btn" id="sd-fs-zoom-out" aria-label="Zoom out in full-screen view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+          </button>
+          <span class="sd-zoom-pill mono-meta" id="sd-fs-zoom-label">100%</span>
+          <button type="button" class="sd-tool-btn" id="sd-fs-zoom-in" aria-label="Zoom in in full-screen view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+          </button>
+          <button type="button" class="sd-tool-btn sd-tool-btn--label" id="sd-fs-fit" data-i18n="sd.fit">Fit to Screen</button>
+          <button type="button" class="modal-close" id="sd-fs-close" aria-label="Close full-screen preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sd-fullscreen-canvas" id="sd-fullscreen-canvas"></div>
+    </div>
+  </div>
+
+  <!-- Reminder Confirmation Modal -->
+  <div class="dash-modal-backdrop" id="sd-reminder-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sd-reminder-modal-title" hidden>
+    <div class="dash-modal dash-modal--sm">
+      <div class="modal-header">
+        <h3 id="sd-reminder-modal-title" data-i18n="sd.confirmReminderTitle">Review &amp; Confirm Reminder</h3>
+        <button type="button" class="modal-close" id="sd-rem-modal-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="sd-modal-note" data-i18n="sd.confirmReminderHint">Verify the reminder label and target date before adding it to your workspace reminders.</p>
+      <div class="detail-field">
+        <label for="sd-rem-title-input" data-i18n="sd.remLabelField">Reminder description</label>
+        <input type="text" id="sd-rem-title-input" class="detail-input" />
+      </div>
+      <div class="detail-field">
+        <label for="sd-rem-date-input" data-i18n="sd.remDateField">Due date</label>
+        <input type="date" id="sd-rem-date-input" class="detail-input" />
+      </div>
+      <div class="sd-modal-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="sd-rem-cancel-btn" data-i18n="up.cancel">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="sd-rem-confirm-btn" data-i18n="sd.confirmAddReminder">Confirm &amp; Add Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="dash-modal-backdrop" id="sd-delete-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sd-delete-modal-title" hidden>
+    <div class="dash-modal dash-modal--sm">
+      <div class="modal-header">
+        <h3 id="sd-delete-modal-title" data-i18n="sd.deleteConfirmTitle">Move Screenshot to Trash?</h3>
+        <button type="button" class="modal-close" id="sd-delete-modal-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="sd-modal-note" id="sd-delete-modal-desc">You can restore this screenshot later from Trash in your dashboard.</p>
+      <div class="sd-modal-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="sd-delete-cancel-btn" data-i18n="up.cancel">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm sd-btn-danger" id="sd-delete-confirm-btn" data-i18n="sd.moveToTrash">Move to Trash</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="workspace-modals-host"></div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/components.js"></script>
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/dashboard-service.js"></script>
+  <script src="scripts/dashboard-chrome.js"></script>
+  <script src="scripts/screenshot-details.js"></script>
+</body>
+</html>

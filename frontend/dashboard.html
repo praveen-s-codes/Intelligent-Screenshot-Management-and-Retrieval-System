@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ScreenshotIQ</title>
+  <meta name="description" content="ScreenshotIQ workspace for collecting, categorizing, searching, and managing your screenshots." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="scripts/preferences.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+<body class="dash-body page-entering" data-workspace-page="dashboard">
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#dash-view-root">Skip to dashboard content</a>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="dash-shell" id="dash-shell">
+    <div id="workspace-sidebar-host"></div>
+
+    <div class="dash-workspace">
+      <div id="workspace-topbar-host"></div>
+      <main class="dash-content" id="dash-view-root"></main>
+    </div>
+  </div>
+
+  <!-- Create Collection Modal -->
+  <div class="dash-modal-backdrop" id="collection-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="collection-modal-title" hidden>
+    <div class="dash-modal dash-modal--sm">
+      <div class="modal-header">
+        <h3 id="collection-modal-title">Create Collection</h3>
+        <button type="button" class="modal-close" id="collection-modal-close" aria-label="Close collection dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="collection-create-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="detail-field">
+          <label for="new-collection-name">Collection name</label>
+          <input id="new-collection-name" type="text" class="detail-input" placeholder="e.g. Client Invoices 2026" required />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="collection-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Collection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="workspace-modals-host"></div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/components.js"></script>
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/dashboard-service.js"></script>
+  <script src="scripts/dashboard-chrome.js"></script>
+  <script src="scripts/dashboard.js"></script>
+</body>
+</html>

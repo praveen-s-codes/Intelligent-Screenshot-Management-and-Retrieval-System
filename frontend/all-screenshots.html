@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Screenshots — ScreenshotIQ</title>
+  <meta name="description" content="Browse, search, filter, select, and manage all your saved screenshots in ScreenshotIQ." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="scripts/preferences.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/all-screenshots.css" />
+</head>
+<body class="dash-body page-entering" data-workspace-page="all-screenshots">
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#library-main">Skip to screenshot library</a>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="page-drop-overlay" id="page-drop-overlay" aria-hidden="true">
+    <div class="page-drop-card">
+      <div class="dropzone-icon-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <h3>Drop screenshots to upload</h3>
+      <p>Supports JPG, JPEG, PNG, and WEBP files</p>
+    </div>
+  </div>
+
+  <div class="dash-shell" id="dash-shell">
+    <div id="workspace-sidebar-host"></div>
+
+    <div class="dash-workspace">
+      <div id="workspace-topbar-host"></div>
+
+      <main class="dash-content" id="library-main">
+        <section class="library-header" aria-label="All Screenshots Header">
+          <div>
+            <div class="library-title-row">
+              <h1 data-i18n="lib.title">All Screenshots</h1>
+              <span class="library-count-pill" id="library-count-pill">0 screenshots</span>
+            </div>
+            <p class="library-subtitle" data-i18n="lib.subtitle">Everything you&rsquo;ve saved, organized in one place.</p>
+          </div>
+
+          <div class="library-header-actions">
+            <div class="view-toggle-group" role="group" aria-label="View mode">
+              <button type="button" class="view-toggle-btn is-active" id="view-grid-btn" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span data-i18n="lib.grid">Grid</span>
+              </button>
+              <button type="button" class="view-toggle-btn" id="view-list-btn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span data-i18n="lib.list">List</span>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-sm" id="header-upload-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span data-i18n="tb.uploadMany">Upload Screenshots</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="smart-search-card" aria-label="Search screenshots">
+          <div class="smart-search-header">
+            <div class="smart-search-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Library Search</span>
+            </div>
+            <span class="search-honest-note">Searches local sample OCR text, titles &amp; tags (local workspace search)</span>
+          </div>
+
+          <div class="search-input-shell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="library-search-input" class="dash-search-input" type="text" data-i18n-placeholder="lib.searchPlaceholder" placeholder="Search screenshots by text, title, keyword, or context..." autocomplete="off" />
+            <button type="button" class="search-clear-pill" id="library-search-clear">Clear</button>
+          </div>
+
+          <div class="search-meta-rows">
+            <div class="search-chip-group" id="library-suggestions-row">
+              <span class="chip-group-label">Suggestions:</span>
+              <button type="button" class="nl-chip" data-lib-query="Exam notes">Exam notes</button>
+              <button type="button" class="nl-chip" data-lib-query="INV-8842">Invoice #INV-8842</button>
+              <button type="button" class="nl-chip" data-lib-query="Seattle address">Seattle address</button>
+              <button type="button" class="nl-chip" data-lib-query="Gate B14">Gate B14</button>
+              <button type="button" class="nl-chip" data-lib-query="Project references">Project references</button>
+            </div>
+            <div class="search-chip-group" id="library-recent-row"></div>
+          </div>
+        </section>
+
+        <section class="filter-toolbar" id="filter-toolbar" aria-label="Filter and sort screenshots">
+          <div class="filter-toolbar-top">
+            <div class="filter-selects-group">
+              <div class="filter-control-group">
+                <label class="filter-control-label" for="filter-category">Category</label>
+                <select id="filter-category" class="filter-select"></select>
+              </div>
+              <div class="filter-control-group">
+                <label class="filter-control-label" for="filter-date">Date</label>
+                <select id="filter-date" class="filter-select">
+                  <option value="all">All Dates</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                  <option value="custom">Custom Date Range</option>
+                </select>
+              </div>
+              <div class="filter-control-group">
+                <label class="filter-control-label" for="filter-sort">Sort</label>
+                <select id="filter-sort" class="filter-select">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="name-asc">Name A–Z</option>
+                  <option value="name-desc">Name Z–A</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="mobile-filter-toggle" id="mobile-filter-toggle" aria-expanded="false"><span>Filters</span></button>
+              <button type="button" class="clear-filters-btn" id="clear-filters-btn"><span data-i18n="lib.clearAll">Clear All Filters</span></button>
+            </div>
+          </div>
+
+          <div class="custom-date-row" id="custom-date-row">
+            <label class="filter-control-label" for="filter-date-from">From</label>
+            <input type="date" id="filter-date-from" class="date-input" />
+            <label class="filter-control-label" for="filter-date-to">To</label>
+            <input type="date" id="filter-date-to" class="date-input" />
+          </div>
+
+          <div class="filter-toolbar-bottom">
+            <div class="filter-pills" role="group" aria-label="Additional filters">
+              <button type="button" class="filter-pill" data-attr-filter="favoritesOnly">Favorites</button>
+              <button type="button" class="filter-pill" data-attr-filter="recentlyUploadedOnly">Recently Uploaded</button>
+              <button type="button" class="filter-pill" data-attr-filter="hasTextOnly">Has Extracted Text</button>
+              <button type="button" class="filter-pill" data-attr-filter="hasRemindersOnly">Has Reminders</button>
+            </div>
+            <span class="dash-section-sub" id="library-match-summary">Showing 0 captures</span>
+          </div>
+        </section>
+
+        <div class="library-error-banner" id="library-error-banner" role="alert">
+          <span id="library-error-text">Unable to refresh screenshots right now.</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="library-retry-btn">Retry</button>
+        </div>
+
+        <section class="bulk-actions-bar" id="bulk-actions-bar" aria-label="Bulk actions for selected screenshots">
+          <div class="bulk-left">
+            <span class="bulk-count-badge" id="bulk-selected-count">0 selected</span>
+            <button type="button" class="bulk-btn" id="bulk-select-all-btn">Select All</button>
+            <button type="button" class="bulk-btn" id="bulk-clear-btn">Clear Selection</button>
+          </div>
+          <div class="bulk-controls">
+            <button type="button" class="bulk-btn" id="bulk-collection-btn">Add to Collection</button>
+            <button type="button" class="bulk-btn" id="bulk-category-btn">Change Category</button>
+            <button type="button" class="bulk-btn" id="bulk-favorite-btn">Add to Favorites</button>
+            <button type="button" class="bulk-btn bulk-btn--danger" id="bulk-delete-btn">Delete</button>
+          </div>
+        </section>
+
+        <section class="library-gallery-container" id="library-gallery-container" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="dash-modal-backdrop" id="action-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="action-modal-title" hidden>
+    <div class="dash-modal dash-modal--sm">
+      <div class="modal-header">
+        <h3 id="action-modal-title">Action</h3>
+        <button type="button" class="modal-close" id="action-modal-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="action-modal-body" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+  </div>
+
+  <div id="workspace-modals-host"></div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/components.js"></script>
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/dashboard-service.js"></script>
+  <script src="scripts/dashboard-chrome.js"></script>
+  <script src="scripts/all-screenshots.js"></script>
+</body>
+</html>

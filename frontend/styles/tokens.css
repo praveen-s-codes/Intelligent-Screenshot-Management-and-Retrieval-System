@@ -1,0 +1,293 @@
+/* ==========================================================================
+   ScreenshotIQ Design System Tokens
+   Light & Dark Theme Variables + Fluid Typography Scaling
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surface & Canvas Hierarchy (Warm Alabaster Light) */
+  --bg-canvas: #f6f5f1;
+  --bg-canvas-elevated: #fdfcfa;
+  --bg-subtle: #ebe8e0;
+  --bg-inset: #f0ede6;
+
+  /* Semantic Adaptive Surfaces */
+  --surface-card: rgba(255, 255, 255, 0.8);
+  --surface-card-hover: rgba(255, 255, 255, 0.94);
+  --surface-card-solid: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-strong: rgba(253, 252, 250, 0.94);
+  --surface-nav: rgba(246, 245, 241, 0.78);
+  --surface-nav-scrolled: rgba(253, 252, 250, 0.88);
+  --surface-sidebar: rgba(253, 252, 250, 0.82);
+  --surface-input: rgba(255, 255, 255, 0.92);
+  --surface-input-focus: #ffffff;
+  --surface-pill: rgba(255, 255, 255, 0.76);
+  --surface-media: #f2efe8;
+  --surface-hover-wash: rgba(22, 27, 34, 0.045);
+
+  --ambient-gradient:
+    radial-gradient(900px 560px at 14% -6%, rgba(214, 226, 220, 0.55), transparent 68%),
+    radial-gradient(840px 540px at 88% 8%, rgba(239, 228, 214, 0.58), transparent 66%),
+    radial-gradient(960px 640px at 52% 96%, rgba(218, 227, 233, 0.42), transparent 68%),
+    var(--bg-canvas);
+  --grid-line-color: rgba(22, 27, 34, 0.024);
+
+  /* Glassmorphism Blur */
+  --glass-blur: blur(16px) saturate(135%);
+  --glass-blur-subtle: blur(10px) saturate(120%);
+
+  /* Text / Ink Hierarchy */
+  --ink-primary: #161b22;
+  --ink-secondary: #424b57;
+  --ink-muted: #66707d;
+  --ink-subtle: #838d99;
+  --ink-inverse: #fdfcfa;
+
+  /* Brand & Purposeful Role Accents */
+  --accent-primary: #184e45;
+  --accent-primary-hover: #123c35;
+  --accent-primary-soft: rgba(24, 78, 69, 0.08);
+  --accent-primary-ring: rgba(24, 78, 69, 0.16);
+
+  --accent-slate: #2d5b7a;
+  --accent-slate-soft: #ecf2f6;
+
+  --accent-terracotta: #c2593f;
+  --accent-terracotta-soft: #fdf1ed;
+
+  --accent-sage: #3d6b52;
+  --accent-sage-soft: #eef5f0;
+
+  --accent-ochre: #b46914;
+  --accent-ochre-soft: #fbf4e8;
+
+  /* Category Palette */
+  --cat-education: #2d5b7a;
+  --cat-education-soft: #ecf2f6;
+  --cat-shopping: #c2593f;
+  --cat-shopping-soft: #fdf1ed;
+  --cat-work: #184e45;
+  --cat-work-soft: #eaf2f0;
+  --cat-travel: #b46914;
+  --cat-travel-soft: #fbf4e8;
+  --cat-finance: #3d6b52;
+  --cat-finance-soft: #eef5f0;
+  --cat-technology: #3e4e6c;
+  --cat-technology-soft: #eef1f6;
+  --cat-personal: #7a4958;
+  --cat-personal-soft: #f6eef1;
+  --cat-uncategorized: #66707d;
+  --cat-uncategorized-soft: #efede7;
+
+  /* Semantic Status */
+  --status-error: #b42318;
+  --status-error-soft: #fef3f2;
+  --status-error-border: rgba(180, 35, 24, 0.28);
+  --status-error-ring: rgba(180, 35, 24, 0.14);
+
+  --status-success: #1e6b47;
+  --status-success-soft: #ecfdf3;
+  --status-success-border: rgba(30, 107, 71, 0.24);
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(22, 27, 34, 0.08);
+  --border-medium: rgba(22, 27, 34, 0.15);
+  --border-glass-highlight: rgba(255, 255, 255, 0.85);
+
+  /* Layered Realistic Elevation */
+  --shadow-xs: 0 1px 2px rgba(22, 27, 34, 0.04);
+  --shadow-sm: 0 2px 6px rgba(22, 27, 34, 0.04), 0 1px 2px rgba(22, 27, 34, 0.03);
+  --shadow-md: 0 10px 28px -6px rgba(22, 27, 34, 0.08), 0 2px 6px -1px rgba(22, 27, 34, 0.04);
+  --shadow-lg: 0 22px 48px -12px rgba(22, 27, 34, 0.11), 0 4px 12px -2px rgba(22, 27, 34, 0.04);
+  --shadow-glass-float: 0 18px 40px -10px rgba(22, 27, 34, 0.14), 0 0 0 1px rgba(22, 27, 34, 0.06);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type & Spacing Scale */
+  --text-hero: clamp(2.15rem, 4.2vw, 3.55rem);
+  --text-h2: clamp(1.65rem, 2.8vw, 2.35rem);
+  --text-h1-app: clamp(1.38rem, 2.2vw, 1.85rem);
+  --text-h2-app: clamp(1.06rem, 1.4vw, 1.2rem);
+  --space-section: clamp(56px, 7vw, 92px);
+  --space-page-x: clamp(14px, 3vw, 28px);
+  --space-card: clamp(16px, 2.2vw, 24px);
+  --space-grid: clamp(12px, 1.6vw, 18px);
+  --control-height: 38px;
+
+  /* Container & Layout */
+  --container-max: 1180px;
+  --container-narrow: 920px;
+  --nav-height: 70px;
+  --sidebar-width: 256px;
+  --sidebar-collapsed: 76px;
+  --topbar-height: 66px;
+
+  /* Border Radius System */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+  --spotlight-tint: rgba(24, 78, 69, 0.04);
+}
+
+/* ==========================================================================
+   Dark Theme Tokens (High-Readability Obsidian Slate — Settings Controlled)
+   ========================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0f1317;
+  --bg-canvas-elevated: #161c22;
+  --bg-subtle: #1c242c;
+  --bg-inset: #192028;
+
+  --surface-card: rgba(24, 31, 38, 0.8);
+  --surface-card-hover: rgba(31, 40, 49, 0.92);
+  --surface-card-solid: #1b232b;
+  --surface-glass: rgba(22, 28, 34, 0.78);
+  --surface-glass-strong: rgba(22, 28, 35, 0.96);
+  --surface-nav: rgba(15, 19, 23, 0.82);
+  --surface-nav-scrolled: rgba(20, 26, 32, 0.92);
+  --surface-sidebar: rgba(19, 25, 31, 0.88);
+  --surface-input: rgba(16, 21, 26, 0.92);
+  --surface-input-focus: #141b22;
+  --surface-pill: rgba(29, 37, 46, 0.86);
+  --surface-media: #14191f;
+  --surface-hover-wash: rgba(255, 255, 255, 0.06);
+
+  --ambient-gradient:
+    radial-gradient(900px 560px at 14% -6%, rgba(32, 82, 73, 0.2), transparent 68%),
+    radial-gradient(840px 540px at 88% 8%, rgba(112, 82, 54, 0.15), transparent 66%),
+    radial-gradient(960px 640px at 52% 96%, rgba(45, 91, 122, 0.16), transparent 68%),
+    var(--bg-canvas);
+  --grid-line-color: rgba(255, 255, 255, 0.025);
+
+  --ink-primary: #f1f4f8;
+  --ink-secondary: #bcc6d1;
+  --ink-muted: #8c98a6;
+  --ink-subtle: #6e7a88;
+  --ink-inverse: #ffffff;
+
+  --accent-primary: #2d8777;
+  --accent-primary-hover: #369b89;
+  --accent-primary-soft: rgba(45, 135, 119, 0.16);
+  --accent-primary-ring: rgba(54, 155, 137, 0.28);
+
+  --accent-slate: #74a9cc;
+  --accent-slate-soft: rgba(116, 169, 204, 0.14);
+
+  --accent-terracotta: #e3866f;
+  --accent-terracotta-soft: rgba(227, 134, 111, 0.14);
+
+  --accent-sage: #73b58e;
+  --accent-sage-soft: rgba(115, 181, 142, 0.14);
+
+  --accent-ochre: #e0a152;
+  --accent-ochre-soft: rgba(224, 161, 82, 0.15);
+
+  --cat-education: #78add0;
+  --cat-education-soft: rgba(120, 173, 208, 0.14);
+  --cat-shopping: #e58871;
+  --cat-shopping-soft: rgba(229, 136, 113, 0.15);
+  --cat-work: #56b3a1;
+  --cat-work-soft: rgba(86, 179, 161, 0.15);
+  --cat-travel: #e4a657;
+  --cat-travel-soft: rgba(228, 166, 87, 0.15);
+  --cat-finance: #73b58e;
+  --cat-finance-soft: rgba(115, 181, 142, 0.15);
+  --cat-technology: #93a7cc;
+  --cat-technology-soft: rgba(147, 167, 204, 0.15);
+  --cat-personal: #cf8a9f;
+  --cat-personal-soft: rgba(207, 138, 159, 0.15);
+  --cat-uncategorized: #a2aebc;
+  --cat-uncategorized-soft: rgba(162, 174, 188, 0.14);
+
+  --status-error: #e06c65;
+  --status-error-soft: rgba(224, 108, 101, 0.13);
+  --status-error-border: rgba(224, 108, 101, 0.34);
+  --status-error-ring: rgba(224, 108, 101, 0.2);
+
+  --status-success: #4da87b;
+  --status-success-soft: rgba(77, 168, 123, 0.13);
+  --status-success-border: rgba(77, 168, 123, 0.3);
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-medium: rgba(255, 255, 255, 0.16);
+  --border-glass-highlight: rgba(255, 255, 255, 0.08);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px -6px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.56);
+  --shadow-glass-float: 0 20px 44px -10px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --spotlight-tint: rgba(54, 155, 137, 0.14);
+}
+
+/* ==========================================================================
+   Tamil Script Readability & Scaling Adjustments
+   ========================================================================== */
+
+html[lang="ta"] body {
+  line-height: 1.7;
+}
+
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3,
+html[lang="ta"] h4 {
+  letter-spacing: -0.01em;
+  line-height: 1.26;
+  overflow-wrap: break-word;
+}
+
+html[lang="ta"] .hero-title {
+  font-size: clamp(1.52rem, 3.5vw, 3rem);
+  line-height: 1.24;
+}
+
+html[lang="ta"] .page-hero h1 {
+  font-size: clamp(1.5rem, 3.3vw, 2.7rem);
+  line-height: 1.24;
+}
+
+html[lang="ta"] .eyebrow {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+html[lang="ta"] .btn {
+  padding-inline: 18px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.32;
+}
+
+html[lang="ta"] .dash-content h1,
+html[lang="ta"] .auth-header h1 {
+  font-size: clamp(1.22rem, 2vw, 1.68rem);
+  line-height: 1.28;
+}
+
+html[lang="ta"] .ss-sug-query,
+html[lang="ta"] .nl-chip,
+html[lang="ta"] .filter-pill {
+  line-height: 1.45;
+  max-width: 100%;
+}

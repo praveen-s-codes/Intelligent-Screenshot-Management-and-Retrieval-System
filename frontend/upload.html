@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Management — ScreenshotIQ</title>
+  <meta name="description" content="Upload, validate, preview, organize, and track screenshot processing progress cleanly in ScreenshotIQ." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="scripts/preferences.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/upload.css" />
+</head>
+<body class="page-entering dash-body" data-workspace-page="upload">
+  <a class="skip-link" href="#up-main-content">Skip to upload workspace</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div id="workspace-sidebar-host"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="dash-main">
+      <div id="workspace-topbar-host"></div>
+
+      <main class="dash-content up-main" id="up-main-content">
+        <!-- Page Header -->
+        <header class="up-page-header">
+          <div class="up-header-copy">
+            <h1 data-i18n="upPage.title">Upload Management</h1>
+            <p class="up-header-sub" data-i18n="upPage.sub">Add screenshots, preview files, organize categories before upload, and track real processing progress.</p>
+          </div>
+          <div class="up-header-actions">
+            <span class="up-env-pill" id="up-env-pill">
+              <span class="up-env-dot" aria-hidden="true"></span>
+              <span id="up-env-label">Local Workspace Storage</span>
+            </span>
+            <a href="all-screenshots.html" class="btn btn-secondary btn-sm" data-page-transition data-i18n="sb.allScreenshots">All Screenshots</a>
+          </div>
+        </header>
+
+        <!-- Primary Workspace: Dropzone + Queue (Left) & Organize Before Upload (Right) -->
+        <div class="up-workspace-grid">
+          <div class="up-primary-col">
+            <!-- 1. Drag & Drop Upload Section -->
+            <section class="up-card up-dropzone-card" aria-label="Upload Screenshots">
+              <div class="up-dropzone" id="up-dropzone" tabindex="0" role="button" aria-label="Drag and drop screenshots or browse files">
+                <div class="up-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <h2 class="up-drop-title" data-i18n="upPage.dropTitle">Drag and drop screenshots here</h2>
+                <p class="up-drop-desc" id="up-constraints-hint">Select multiple JPG, JPEG, PNG, or WEBP files.</p>
+                <div class="up-format-pills" aria-hidden="true">
+                  <span class="format-tag">JPG</span>
+                  <span class="format-tag">JPEG</span>
+                  <span class="format-tag">PNG</span>
+                  <span class="format-tag">WEBP</span>
+                </div>
+                <div class="up-drop-actions">
+                  <input type="file" id="up-file-input" accept="image/png,image/jpeg,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden />
+                  <button type="button" class="btn btn-primary btn-sm" id="up-browse-btn" data-i18n="up.browse">Browse Files</button>
+                </div>
+              </div>
+
+              <div class="up-alert" id="up-validation-alert" role="alert" aria-live="polite" hidden></div>
+            </section>
+
+            <!-- 2. Selected Screenshots & 3. Upload Progress -->
+            <section class="up-card up-queue-card" id="up-queue-card" aria-label="Selected Screenshots and Upload Progress">
+              <div class="up-card-head">
+                <div class="up-card-title-row">
+                  <h2 class="up-card-title" data-i18n="upPage.selectedTitle">Selected Screenshots</h2>
+                  <span class="up-count-badge mono-meta" id="up-selected-badge">0 selected</span>
+                </div>
+                <div class="up-queue-head-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="up-clear-selection-btn" disabled data-i18n="upPage.clearSelection">Clear Selection</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="up-retry-failed-btn" hidden data-i18n="upPage.retryFailed">Retry Failed</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="up-cancel-batch-btn" hidden data-i18n="up.cancel">Cancel</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="up-start-upload-btn" disabled data-i18n="upPage.uploadBtn">Upload Selected</button>
+                </div>
+              </div>
+
+              <!-- Overall Progress Bar -->
+              <div class="up-overall-box" id="up-overall-box" hidden>
+                <div class="up-overall-top">
+                  <span id="up-overall-status-text">Preparing upload...</span>
+                  <span class="mono-meta" id="up-overall-percent">0%</span>
+                </div>
+                <div class="up-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="up-overall-progressbar">
+                  <div class="up-progress-fill" id="up-overall-fill"></div>
+                </div>
+              </div>
+
+              <div class="up-batch-feedback" id="up-batch-feedback" role="status" aria-live="polite" hidden></div>
+
+              <!-- Queue Items List -->
+              <div class="up-queue-list" id="up-queue-list"></div>
+            </section>
+          </div>
+
+          <!-- Right Column: 4. Organize Before Upload + 5. Real Processing Capabilities -->
+          <aside class="up-side-col" aria-label="Upload Organization Options">
+            <section class="up-card up-organize-card">
+              <div class="up-card-head">
+                <h2 class="up-card-title" data-i18n="upPage.organizeTitle">Organize Before Upload</h2>
+                <span class="up-optional-pill" data-i18n="upPage.optionalPill">Optional</span>
+              </div>
+              <p class="up-side-hint" data-i18n="upPage.organizeHint">Preset a category, collection, tags, or note for this batch. You can always upload right away without filling these in.</p>
+
+              <div class="detail-field">
+                <label for="up-category-select" data-i18n="sd.fieldCategory">Category</label>
+                <select id="up-category-select" class="detail-select"></select>
+              </div>
+
+              <div class="detail-field">
+                <label for="up-collection-select" data-i18n="upPage.collectionLabel">Collection</label>
+                <select id="up-collection-select" class="detail-select"></select>
+              </div>
+
+              <div class="detail-field">
+                <label for="up-tag-input" data-i18n="sd.fieldTags">Custom Tags</label>
+                <div class="up-tag-row">
+                  <input id="up-tag-input" type="text" class="detail-input" placeholder="e.g. receipt, travel" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="up-add-tag-btn" data-i18n="sd.addTagBtn">Add</button>
+                </div>
+                <div class="tags-editor" id="up-tags-preview" style="margin-top:6px;"></div>
+              </div>
+
+              <div class="detail-field">
+                <label for="up-desc-input" data-i18n="sd.fieldDescription">Description / Notes</label>
+                <textarea id="up-desc-input" class="detail-textarea" rows="3" placeholder="Optional note attached to uploaded screenshots..."></textarea>
+              </div>
+            </section>
+
+            <!-- Connection & Honest Processing Info -->
+            <section class="up-card up-status-info-card" aria-label="Upload and Processing Connection Info">
+              <h2 class="up-card-title" data-i18n="upPage.serviceStatusTitle">Processing Pipeline</h2>
+              <div class="up-service-rows" id="up-service-rows"></div>
+            </section>
+          </aside>
+        </div>
+
+        <!-- 6. Real Upload History Section (No Mock Data) -->
+        <section class="up-card up-history-section" aria-label="Recent Upload History">
+          <div class="up-card-head">
+            <div class="up-card-title-row">
+              <h2 class="up-card-title" data-i18n="upPage.historyTitle">Upload History</h2>
+              <span class="up-count-badge mono-meta" id="up-history-count">0 uploaded</span>
+            </div>
+            <span class="up-side-hint" style="margin:0;" data-i18n="upPage.historyRealNote">Shows genuine uploads stored in your workspace only.</span>
+          </div>
+
+          <div class="up-history-list" id="up-history-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="up-page-drop-overlay" id="up-page-drop-overlay" aria-hidden="true">
+    <div class="page-drop-card">
+      <h3>Drop screenshots to queue</h3>
+      <p>Supports JPG, JPEG, PNG, and WEBP images.</p>
+    </div>
+  </div>
+
+  <div id="workspace-modals-host"></div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/components.js"></script>
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/dashboard-service.js"></script>
+  <script src="scripts/dashboard-chrome.js"></script>
+  <script src="scripts/upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "screenshotiq-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ScreenshotIQ Landing Page and Login Page UI",
+  "scripts": {
+    "start": "node backend/server.mjs"
+  }
+}

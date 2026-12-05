@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenshotIQ — Your Everyday Screenshot Organizer</title>
+  <meta name="description" content="Your Everyday Screenshot Organizer. Save shopping deals, food recipes, travel tickets, payment bills in ₹ INR, inspiration, and movie passes in one searchable space." />
+  <meta name="keywords" content="screenshot organizer, everyday screenshot collection, search text in screenshots, receipt organizer India, travel screenshot manager, recipe screenshot saver" />
+  <meta name="author" content="ScreenshotIQ" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://screenshotiq.app/" />
+  <meta property="og:site_name" content="ScreenshotIQ" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://screenshotiq.app/" />
+  <meta property="og:title" content="ScreenshotIQ — Every Screenshot Has a Place." />
+  <meta property="og:description" content="Save everything you find interesting — from shopping deals and recipes to travel plans, ₹ bills, inspiration, and movie tickets." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ScreenshotIQ — Every Screenshot Has a Place." />
+  <meta name="twitter:description" content="Collect, organize, and find everyday phone and laptop screenshots in seconds." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ScreenshotIQ",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Everyday screenshot collection and organization platform for shopping deals, food recipes, travel bookings, bills, personal inspiration, and events.",
+    "url": "https://screenshotiq.app/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <script src="scripts/preferences.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/landing.css" />
+</head>
+<body class="page-entering" data-active-nav="home">
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="public-header-host"></div>
+
+  <main id="main-content">
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="home.eyebrow">Your Everyday Screenshot Organizer</span>
+          </div>
+          <h1 class="hero-title" data-i18n="home.title">Every Screenshot Has a Place.</h1>
+          <p class="hero-subtitle" data-i18n="home.subtitle">
+            Save everything you find interesting. From shopping deals to travel plans, food ideas to important bills &mdash; keep your digital life organized in one place.
+          </p>
+          <div class="hero-actions">
+            <a href="signup.html" class="btn btn-primary btn-lg" data-page-transition>
+              <span data-i18n="home.ctaBtn">Start Organizing</span>
+              <svg class="arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="how-it-works.html" class="btn btn-secondary btn-lg" data-page-transition data-i18n="home.exploreBtn">See How It Works</a>
+          </div>
+        </div>
+
+        <div class="workspace-stage" aria-label="ScreenshotIQ everyday collection interface preview">
+          <div class="workspace-window">
+            <div class="workspace-topbar">
+              <div class="window-controls" aria-hidden="true">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+              </div>
+              <div class="workspace-vault-badge">
+                <span class="vault-status-dot" aria-hidden="true"></span>
+                <span>My Everyday Collection &middot; 248 screenshots saved</span>
+              </div>
+              <button type="button" class="workspace-add-btn" id="preview-upload-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                <span>Add Capture</span>
+              </button>
+            </div>
+
+            <div class="workspace-body">
+              <aside class="workspace-sidebar" aria-label="Collections and everyday categories">
+                <div>
+                  <div class="sidebar-group-label">Saved Views</div>
+                  <ul class="sidebar-list">
+                    <li>
+                      <button type="button" class="sidebar-item-btn is-active" data-filter="all">
+                        <span class="sidebar-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All Captures</span></span>
+                        <span class="sidebar-count">6</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="sidebar-item-btn" data-filter="reminders">
+                        <span class="sidebar-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>With Reminders</span></span>
+                        <span class="sidebar-count">2</span>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="sidebar-group-label">Everyday Categories</div>
+                  <ul class="sidebar-list">
+                    <li><button type="button" class="sidebar-item-btn" data-filter="shopping"><span class="sidebar-item-left"><span class="cat-dot cat-dot--terracotta" aria-hidden="true"></span><span>Shopping</span></span><span class="sidebar-count">1</span></button></li>
+                    <li><button type="button" class="sidebar-item-btn" data-filter="food"><span class="sidebar-item-left"><span class="cat-dot cat-dot--sage" aria-hidden="true"></span><span>Food &amp; Recipes</span></span><span class="sidebar-count">1</span></button></li>
+                    <li><button type="button" class="sidebar-item-btn" data-filter="travel"><span class="sidebar-item-left"><span class="cat-dot cat-dot--ochre" aria-hidden="true"></span><span>Travel</span></span><span class="sidebar-count">1</span></button></li>
+                    <li><button type="button" class="sidebar-item-btn" data-filter="payments"><span class="sidebar-item-left"><span class="cat-dot cat-dot--pine" aria-hidden="true"></span><span>Payments &amp; Bills</span></span><span class="sidebar-count">1</span></button></li>
+                    <li><button type="button" class="sidebar-item-btn" data-filter="inspiration"><span class="sidebar-item-left"><span class="cat-dot cat-dot--slate" aria-hidden="true"></span><span>Personal Inspiration</span></span><span class="sidebar-count">1</span></button></li>
+                    <li><button type="button" class="sidebar-item-btn" data-filter="events"><span class="sidebar-item-left"><span class="cat-dot cat-dot--ochre" aria-hidden="true"></span><span>Events &amp; Entertainment</span></span><span class="sidebar-count">1</span></button></li>
+                  </ul>
+                </div>
+
+                <div class="sidebar-storage-note">
+                  <div class="storage-header"><span>Ready to Search</span><span>100%</span></div>
+                  <div class="storage-bar" aria-hidden="true"><div class="storage-fill"></div></div>
+                  <div class="storage-sub">Phone &amp; desktop screenshots</div>
+                </div>
+              </aside>
+
+              <div class="workspace-main">
+                <div class="smart-search-wrap">
+                  <label class="smart-search-box" for="preview-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="preview-search" class="smart-search-input" type="text" placeholder="Search your screenshots (e.g., sneakers, pasta, hotel, bill, movie)..." autocomplete="off" />
+                    <button type="button" class="search-clear-btn" id="search-clear-btn">Clear</button>
+                    <span class="search-kbd" aria-hidden="true">Ctrl K</span>
+                  </label>
+
+                  <div class="search-chips-row">
+                    <div class="search-chips" role="group" aria-label="Quick search examples">
+                      <span class="search-chips-label">Try:</span>
+                      <button type="button" class="query-chip" data-query="sneakers">Sneakers</button>
+                      <button type="button" class="query-chip" data-query="pasta">Pasta</button>
+                      <button type="button" class="query-chip" data-query="hotel">Hotel</button>
+                      <button type="button" class="query-chip" data-query="movie">Movie</button>
+                    </div>
+                    <div class="results-meta" id="preview-results-meta">Showing 6 of 6 captures</div>
+                  </div>
+                </div>
+
+                <div class="shots-grid" id="shots-grid">
+                  <button type="button" class="shot-card is-selected" data-category="shopping" data-reminder="true" data-title="Weekend Sneaker Deal · 30% Off" data-date="Offer ends Sunday" data-ocr="Wishlist Deal · Classic Canvas Sneakers ₹2,499 (30% Off) · Use code SAVE30 before Sunday checkout">
+                    <div class="shot-thumb">
+                      <div class="mini-row"><span class="mini-sub">SAVE30</span><span class="mini-pill mini-pill--gate">30% Off</span></div>
+                      <div class="mini-amount">&#8377;2,499</div>
+                      <div class="mini-lines"><div class="mini-line mini-line--mid"></div><div class="mini-line mini-line--short"></div></div>
+                    </div>
+                    <div class="shot-meta"><div class="shot-title">Weekend Sneaker Deal &middot; 30% Off</div><div class="shot-tags-row"><span class="shot-category-tag"><span class="cat-dot cat-dot--terracotta"></span>Shopping</span><span class="shot-reminder-badge">Offer Ends Sun</span></div></div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-category="food" data-reminder="false" data-title="15-Minute Garlic Basil Pasta" data-date="Saved yesterday" data-ocr="Quick Dinner Recipe · 200g spaghetti, roasted garlic, fresh basil, olive oil, and grated parmesan · Serves 2">
+                    <div class="shot-thumb">
+                      <div class="mini-sub">Quick Recipe &middot; 15 mins</div>
+                      <div class="mini-highlight-quote">Roasted garlic, fresh basil, olive oil &amp; warm parmesan.</div>
+                      <div class="mini-lines"><div class="mini-line mini-line--short"></div></div>
+                    </div>
+                    <div class="shot-meta"><div class="shot-title">15-Minute Garlic Basil Pasta</div><div class="shot-tags-row"><span class="shot-category-tag"><span class="cat-dot cat-dot--sage"></span>Food &amp; Recipes</span><span class="shot-ocr-badge">Recipe</span></div></div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-category="travel" data-reminder="true" data-title="Seaside Hotel Check-In &amp; Map" data-date="Dec 12 · 2:00 PM" data-ocr="Harborview Hotel Reservation #HV-409 · Check-in Dec 12 at 2:00 PM · 45 Ocean Ave, Santa Barbara">
+                    <div class="shot-thumb">
+                      <div class="mini-row"><span class="mini-sub">Santa Barbara</span><span class="mini-pill mini-pill--gate">Dec 12</span></div>
+                      <div class="mini-amount">#HV-409</div>
+                      <div class="mini-barcode" aria-hidden="true"></div>
+                    </div>
+                    <div class="shot-meta"><div class="shot-title">Seaside Hotel Check-In &amp; Map</div><div class="shot-tags-row"><span class="shot-category-tag"><span class="cat-dot cat-dot--ochre"></span>Travel</span><span class="shot-reminder-badge">Reminder</span></div></div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-category="payments" data-reminder="false" data-title="Home Internet Monthly Bill" data-date="Paid Nov 29" data-ocr="Home Broadband Monthly Bill · Amount Paid ₹999 · Transaction #TX-7741 · Auto-pay receipt saved">
+                    <div class="shot-thumb">
+                      <div class="mini-row"><span class="mini-sub">#TX-7741</span><span class="mini-pill mini-pill--paid">Paid</span></div>
+                      <div class="mini-amount">&#8377;999</div>
+                      <div class="mini-lines"><div class="mini-line mini-line--mid"></div><div class="mini-line mini-line--short"></div></div>
+                    </div>
+                    <div class="shot-meta"><div class="shot-title">Home Internet Monthly Bill</div><div class="shot-tags-row"><span class="shot-category-tag"><span class="cat-dot cat-dot--pine"></span>Payments</span><span class="shot-ocr-badge">&#8377;999</span></div></div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-category="inspiration" data-reminder="false" data-title="Living Room &amp; Oak Shelf Idea" data-date="Saved Nov 24" data-ocr="Home Decor Idea: Warm linen sofa, natural oak bookshelf, brass reading lamp &amp; cozy neutral tones">
+                    <div class="shot-thumb">
+                      <div class="mini-row"><span class="mini-sub">Decor Moodboard</span><span class="mini-sub">Cozy Oak</span></div>
+                      <div class="mini-swatches"><span class="mini-swatch" style="background:#D9CBB8;"></span><span class="mini-swatch" style="background:#9B7456;"></span><span class="mini-swatch" style="background:#556B5D;"></span><span class="mini-swatch" style="background:#C2593F;"></span></div>
+                      <div class="mini-lines"><div class="mini-line mini-line--mid"></div></div>
+                    </div>
+                    <div class="shot-meta"><div class="shot-title">Living Room &amp; Oak Shelf Idea</div><div class="shot-tags-row"><span class="shot-category-tag"><span class="cat-dot cat-dot--slate"></span>Inspiration</span><span class="shot-ocr-badge">Decor</span></div></div>
+                  </button>
+
+                  <button type="button" class="shot-card" data-category="events" data-reminder="false" data-title="Saturday Night Movie Tickets" data-date="Sat · 7:30 PM" data-ocr="Grand Cinema Evening Movie Screening · 2 Tickets · Row G, Seats 11–12 · Saturday 7:30 PM">
+                    <div class="shot-thumb">
+                      <div class="mini-row"><span class="mini-sub">2 Tickets</span><span class="mini-pill mini-pill--gate">7:30 PM</span></div>
+                      <div class="mini-amount">Row G &middot; 11–12</div>
+                      <div class="mini-barcode" aria-hidden="true"></div>
+                    </div>
+                    <div class="shot-meta"><div class="shot-title">Saturday Night Movie Tickets</div><div class="shot-tags-row"><span class="shot-category-tag"><span class="cat-dot cat-dot--ochre"></span>Events</span><span class="shot-ocr-badge">2 Seats</span></div></div>
+                  </button>
+                </div>
+
+                <div class="workspace-inspector" id="workspace-inspector" aria-live="polite">
+                  <div class="inspector-left">
+                    <span class="inspector-badge">Saved Details</span>
+                    <span class="inspector-text" id="inspector-text">Wishlist Deal &middot; Classic Canvas Sneakers &#8377;2,499 (30% Off) &middot; Use code SAVE30 before Sunday checkout</span>
+                  </div>
+                  <span class="inspector-date" id="inspector-date">Offer ends Sunday</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workspace-highlights-row" aria-hidden="true">
+            <div class="floating-callout">
+              <div class="callout-icon callout-icon--slate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+              </div>
+              <div>
+                <div class="callout-title">Found Inside Screenshot</div>
+                <div class="callout-desc">Matched &ldquo;SAVE30 &middot; Sneakers &#8377;2,499&rdquo;</div>
+              </div>
+            </div>
+
+            <div class="floating-callout">
+              <div class="callout-icon callout-icon--ochre">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              </div>
+              <div>
+                <div class="callout-title">Saved Reminder</div>
+                <div class="callout-desc">Hotel check-in &middot; Dec 12 at 2:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="daily-categories">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="home.dailyEyebrow">Made for Everyday Life</span></span>
+          <h2 data-i18n="home.dailyTitle">Six everyday categories, organized automatically.</h2>
+          <p data-i18n="home.dailySub">Built for students, shoppers, travellers, families, and busy professionals &mdash; keep every useful phone or laptop screenshot easy to revisit.</p>
+        </div>
+
+        <div class="daily-categories-grid">
+          <article class="glass-card feature-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--terracotta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <h3 data-i18n="home.cat1Title">Shopping</h3>
+              <p data-i18n="home.cat1Desc">Products, offers, orders and wishlists.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--sage" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <h3 data-i18n="home.cat2Title">Food &amp; Recipes</h3>
+              <p data-i18n="home.cat2Desc">Recipes, restaurant menus and food ideas.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--ochre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h3 data-i18n="home.cat3Title">Travel</h3>
+              <p data-i18n="home.cat3Desc">Tickets, hotel bookings, maps and destinations.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--pine" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <h3 data-i18n="home.cat4Title">Payments &amp; Bills</h3>
+              <p data-i18n="home.cat4Desc">Payment receipts, bills and transaction records.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--slate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+              <h3 data-i18n="home.cat5Title">Personal Inspiration</h3>
+              <p data-i18n="home.cat5Desc">Fashion, home decor, fitness inspiration and saved ideas.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--terracotta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h3 data-i18n="home.cat6Title">Events &amp; Entertainment</h3>
+              <p data-i18n="home.cat6Desc">Movie tickets, event details and entertainment information.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="home.overviewEyebrow">Built for Real Life</span></span>
+          <h2 data-i18n="home.overviewTitle">Everything you need to keep daily screenshots tidy.</h2>
+          <p data-i18n="home.overviewSub">Explore simple ways to find shopping deals, recipes, travel tickets, and household receipts whenever you need them.</p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="glass-card overview-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--terracotta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+              <h3 data-i18n="home.cardFeaturesTitle">Features &amp; Smart Search</h3>
+              <p data-i18n="home.cardFeaturesDesc">Automatic folders, quick word lookup inside photos, and helpful reminders for bookings or return deadlines.</p>
+            </div>
+            <a href="features.html" class="overview-link" data-page-transition><span data-i18n="home.cardFeaturesLink">View all features</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+
+          <article class="glass-card overview-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--sage" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+              <h3 data-i18n="home.cardHowTitle">How It Works</h3>
+              <p data-i18n="home.cardHowDesc">See the simple three-step flow from saving phone or desktop captures to finding any detail in seconds.</p>
+            </div>
+            <a href="how-it-works.html" class="overview-link" data-page-transition><span data-i18n="home.cardHowLink">See the 3-step workflow</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+
+          <article class="glass-card overview-card" data-reveal>
+            <div>
+              <div class="feature-icon-wrap feature-icon--slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <h3 data-i18n="home.cardAboutTitle">About &amp; Privacy</h3>
+              <p data-i18n="home.cardAboutDesc">Learn how ScreenshotIQ keeps your family receipts, personal ideas, and travel bookings private and easy to export.</p>
+            </div>
+            <a href="about.html" class="overview-link" data-page-transition><span data-i18n="home.cardAboutLink">Read about our approach</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta-section">
+      <div class="container">
+        <div class="final-cta-card" data-reveal>
+          <h2 data-i18n="home.ctaTitle">Every Screenshot You Save, Ready When You Need It.</h2>
+          <p data-i18n="home.ctaSub">Keep shopping deals, favorite recipes, trip plans, and important bills neatly organized in one place.</p>
+          <div class="final-cta-actions">
+            <a href="signup.html" class="btn btn-primary btn-lg" data-page-transition>
+              <span data-i18n="home.ctaBtn">Start Organizing</span>
+              <svg class="arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="public-footer-host"></div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/components.js"></script>
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/landing.js"></script>
+</body>
+</html>

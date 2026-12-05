@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Search — ScreenshotIQ</title>
+  <meta name="description" content="Search your saved screenshots naturally by describing what you remember across OCR text, titles, tags, and categories." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="scripts/preferences.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/all-screenshots.css" />
+  <link rel="stylesheet" href="styles/smart-search.css" />
+</head>
+<body class="dash-body page-entering" data-workspace-page="smart-search">
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#smart-search-main">Skip to smart search</a>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="dash-shell" id="dash-shell">
+    <div id="workspace-sidebar-host"></div>
+
+    <div class="dash-workspace">
+      <div id="workspace-topbar-host"></div>
+
+      <main class="dash-content" id="smart-search-main">
+        <!-- Minimal Page Header -->
+        <section class="ss-page-header" aria-label="Smart Search Header">
+          <div class="ss-header-copy">
+            <h1 data-i18n="ss.title">Smart Search</h1>
+            <p class="ss-header-sub" data-i18n="ss.subtitle">Find anything hidden inside your screenshots.</p>
+          </div>
+
+          <div class="ss-header-actions">
+            <span class="ss-user-scope-pill" id="ss-user-scope-pill" title="Private search history is isolated to your signed-in account">
+              <span class="ss-scope-dot" aria-hidden="true"></span>
+              <span id="ss-scope-user">Alex Morgan</span>
+            </span>
+
+            <a href="#search-history-section" class="btn btn-secondary btn-sm" id="ss-history-jump-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+              <span data-i18n="ss.historyBtn">History</span>
+              <span class="ss-history-badge" id="ss-history-count">0</span>
+            </a>
+
+            <button type="button" class="btn btn-ghost btn-sm ss-header-clear-btn" id="ss-header-clear-btn" hidden>
+              <span data-i18n="ss.clear">Clear Search</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Prominent Smart Search Interface -->
+        <section class="ss-search-hero" aria-label="Describe the screenshot you want to find">
+          <div class="ss-hero-top-row">
+            <div class="ss-capability-pill" id="ss-capability-pill">
+              <span class="ss-mode-indicator" aria-hidden="true"></span>
+              <span id="ss-capability-text">Local keyword &amp; OCR fallback &middot; Semantic backend not connected</span>
+            </div>
+            <span class="mono-meta ss-index-count" id="ss-index-count">0 captures indexed</span>
+          </div>
+
+          <div class="ss-hero-copy">
+            <h2 data-i18n="ss.heading">What are you looking for?</h2>
+            <p data-i18n="ss.sub">Describe it naturally. We&rsquo;ll help you find the right screenshot.</p>
+          </div>
+
+          <form class="ss-search-form" id="smart-search-form" role="search">
+            <div class="ss-input-shell">
+              <svg class="ss-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="smart-search-input"
+                type="text"
+                class="ss-search-input"
+                data-i18n-placeholder="ss.placeholder"
+                placeholder="Try 'Find my saved exam notes from last month'..."
+                autocomplete="off"
+                aria-label="Describe the screenshot you are looking for"
+              />
+              <button type="button" class="ss-clear-input-btn" id="smart-search-clear" aria-label="Clear search query">
+                <span data-i18n="ss.clearBtn">Clear</span>
+              </button>
+              <button type="submit" class="btn btn-primary btn-sm ss-submit-btn" id="smart-search-submit">
+                <span data-i18n="ss.searchBtn">Search</span>
+                <svg class="arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="ss-quick-meta-row" id="ss-quick-meta-row">
+            <div class="search-chip-group" id="ss-inline-recent-group"></div>
+          </div>
+        </section>
+
+        <!-- Category Suggestion Cards -->
+        <section class="ss-suggestions-section" aria-label="Search suggestions by category">
+          <div class="ss-section-label-row">
+            <h3 data-i18n="ss.suggestionsTitle">Try a natural search by category</h3>
+            <span class="dash-section-sub">Click any example to search your workspace</span>
+          </div>
+
+          <div class="ss-suggestion-grid" id="ss-suggestion-grid">
+            <button type="button" class="ss-suggestion-card" data-ss-suggestion="Find my saved exam timetable.">
+              <span class="ss-sug-cat cat-badge cat-badge--education" data-i18n="cat.education">Education</span>
+              <span class="ss-sug-query">&ldquo;Find my saved exam timetable.&rdquo;</span>
+            </button>
+
+            <button type="button" class="ss-suggestion-card" data-ss-suggestion="Show the product screenshot I saved yesterday.">
+              <span class="ss-sug-cat cat-badge cat-badge--shopping" data-i18n="cat.shopping">Shopping</span>
+              <span class="ss-sug-query">&ldquo;Show the product screenshot I saved yesterday.&rdquo;</span>
+            </button>
+
+            <button type="button" class="ss-suggestion-card" data-ss-suggestion="Find my internship information.">
+              <span class="ss-sug-cat cat-badge cat-badge--work" data-i18n="cat.work">Work</span>
+              <span class="ss-sug-query">&ldquo;Find my internship information.&rdquo;</span>
+            </button>
+
+            <button type="button" class="ss-suggestion-card" data-ss-suggestion="Show my saved hotel booking screenshot.">
+              <span class="ss-sug-cat cat-badge cat-badge--travel" data-i18n="cat.travel">Travel</span>
+              <span class="ss-sug-query">&ldquo;Show my saved hotel booking screenshot.&rdquo;</span>
+            </button>
+
+            <button type="button" class="ss-suggestion-card" data-ss-suggestion="Find my saved home Wi-Fi setup or gadget details.">
+              <span class="ss-sug-cat cat-badge cat-badge--technology" data-i18n="cat.technology">Technology</span>
+              <span class="ss-sug-query">&ldquo;Find my saved home Wi-Fi setup or gadget details.&rdquo;</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Advanced Filters & Sorting Toolbar -->
+        <section class="filter-toolbar" id="ss-filter-toolbar" aria-label="Advanced search filters and sorting">
+          <div class="filter-toolbar-top">
+            <div class="filter-selects-group">
+              <div class="filter-control-group">
+                <label class="filter-control-label" for="ss-filter-category">Category</label>
+                <select id="ss-filter-category" class="filter-select" aria-label="Filter results by category"></select>
+              </div>
+
+              <div class="filter-control-group">
+                <label class="filter-control-label" for="ss-filter-date">Date</label>
+                <select id="ss-filter-date" class="filter-select" aria-label="Filter results by upload date">
+                  <option value="all">All Dates</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                  <option value="last-month">Last Month</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+              </div>
+
+              <div class="filter-control-group">
+                <label class="filter-control-label" for="ss-filter-filetype">Format</label>
+                <select id="ss-filter-filetype" class="filter-select" aria-label="Filter results by file format">
+                  <option value="all">All Types</option>
+                  <option value="PNG">PNG</option>
+                  <option value="JPG">JPG</option>
+                  <option value="WEBP">WEBP</option>
+                </select>
+              </div>
+
+              <div class="filter-control-group">
+                <label class="filter-control-label" for="ss-filter-sort">Sort</label>
+                <select id="ss-filter-sort" class="filter-select" aria-label="Sort search results">
+                  <option value="relevant">Most Relevant</option>
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="mobile-filter-toggle" id="ss-mobile-filter-toggle" aria-expanded="false">
+              <span>Filters</span>
+            </button>
+          </div>
+
+          <div class="custom-date-row" id="ss-custom-date-row">
+            <span class="filter-control-label">From</span>
+            <input type="date" id="ss-date-from" class="date-input" aria-label="Start date" />
+            <span class="filter-control-label">To</span>
+            <input type="date" id="ss-date-to" class="date-input" aria-label="End date" />
+          </div>
+
+          <div class="filter-toolbar-bottom">
+            <div class="filter-toggles-group">
+              <button type="button" class="filter-pill" data-ss-toggle="favoritesOnly">Favorites Only</button>
+              <button type="button" class="filter-pill" data-ss-toggle="hasTextOnly">Has Extracted Text</button>
+              <button type="button" class="filter-pill" data-ss-toggle="hasRemindersOnly">Has Reminders</button>
+            </div>
+
+            <button type="button" class="clear-filters-btn" id="ss-clear-filters-btn" data-i18n="ss.clearFilters">Clear Filters</button>
+          </div>
+        </section>
+
+        <!-- Live Search Processing Bar (Shown Only While Active Search Step Runs) -->
+        <div class="ss-processing-bar" id="ss-processing-bar" role="status" aria-live="polite" hidden>
+          <span class="ss-spinner" aria-hidden="true"></span>
+          <span id="ss-processing-text">Understanding your search.</span>
+        </div>
+
+        <!-- Search Error Banner -->
+        <div class="library-error-banner" id="ss-error-banner" role="alert">
+          <div>
+            <strong>Something went wrong while searching.</strong>
+            <span id="ss-error-detail" style="margin-left:6px;"></span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="ss-retry-btn">Retry</button>
+        </div>
+
+        <!-- Search Results Section -->
+        <section class="ss-results-section" aria-label="Search Results">
+          <div class="ss-results-header">
+            <div class="ss-results-title-group">
+              <h2 data-i18n="ss.resultsHeading">Search Results</h2>
+              <span class="library-count-pill" id="ss-results-count">Ready</span>
+              <span class="ss-active-query-badge" id="ss-active-query-badge" hidden></span>
+            </div>
+            <div class="ss-results-meta" id="ss-active-filters-summary">No active filters</div>
+          </div>
+
+          <div id="ss-results-container"></div>
+        </section>
+
+        <!-- Dedicated Private Search History Section -->
+        <section class="ss-history-section" id="search-history-section" aria-label="Your Private Search History">
+          <div class="ss-history-head">
+            <div>
+              <h2 data-i18n="ss.historyTitle">Recent Search History</h2>
+              <p class="dash-section-sub" data-i18n="ss.historySub">Saved locally for your current account only. Click any query to re-run it.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="ss-clear-history-btn" style="color:var(--status-error);" disabled data-i18n="ss.clearHistory">Clear History</button>
+          </div>
+          <div id="ss-history-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- History Clear Confirmation Modal -->
+  <div class="dash-modal-backdrop" id="ss-confirm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ss-confirm-modal-title" hidden>
+    <div class="dash-modal dash-modal--sm">
+      <div class="modal-header">
+        <h3 id="ss-confirm-modal-title">Clear search history?</h3>
+        <button type="button" class="modal-close" id="ss-confirm-modal-close" aria-label="Close confirmation dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p style="font-size:14px;color:var(--ink-secondary);line-height:1.6;">
+        This will permanently remove your saved queries and timestamps for this account from local browser storage.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="ss-confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="ss-confirm-proceed-btn" style="background:var(--status-error);">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="workspace-modals-host"></div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/components.js"></script>
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/dashboard-service.js"></script>
+  <script src="scripts/dashboard-chrome.js"></script>
+  <script src="scripts/smart-search.js"></script>
+</body>
+</html>
